@@ -219,6 +219,7 @@ export default function TextToSpeech() {
     return `${mins}:${String(secs).padStart(2, "0")}`;
   };
 
+  // Handle the text lenght
   const handleTextChange = (e) => {
     const value = e.target.value;
 

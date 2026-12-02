@@ -2,6 +2,22 @@
 
 A modern AI-powered Text-to-Speech application that converts written text into natural-sounding speech using the **ElevenLabs API**.
 
+## Live Demo
+
+You can access and test the deployed application using the following links:
+
+- **Frontend (Live Application):** [Open Frontend](https://client-eta-ashen-17.vercel.app/)
+- **Backend (API Server):** [Open Backend](https://tts-p1.onrender.com)
+
+### Testing Instructions
+1. Open the frontend live URL.
+2. Enter text in the input box.
+3. Select language, voice, and speaking style.
+4. Click **Generate Speech** to test audio generation.
+5. Try playing and downloading the generated audio.
+
+**Note:** The backend API is used by the frontend to process text-to-speech requests.
+
 ## Features
 
 - Convert text into natural-sounding audio.

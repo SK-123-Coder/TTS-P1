@@ -235,7 +235,7 @@ export default function TextToSpeech() {
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
 
-      <div className="absolute top-3 right-3 flex items-center justify-between bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 mb-6">
+      <div className="fixed top-3 right-3 flex items-center justify-between bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 mb-6 z-10">
 
         {backendStatus === "checking" && (
           <div className="flex items-center gap-2 text-yellow-400">
@@ -260,9 +260,7 @@ export default function TextToSpeech() {
 
       </div>
 
-
-
-      <div className="w-full max-w-2xl mx-auto relative">
+      <div className="w-full max-w-2xl mx-auto relative mt-20 md:mt-0">
 
         {/* Background glow */}
         <div className="absolute -inset-1 bg-indigo-600/10 blur-2xl rounded-3xl pointer-events-none" />
@@ -526,11 +524,25 @@ export default function TextToSpeech() {
             </div>
           )}
 
-          {/* Footer */}
-          <div className="mt-7 pt-5 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
-            <span>Powered by ElevenLabs AI</span>
-            <span>Made for natural speech ✨</span>
-          </div>
+{/* Footer Notice */}
+<div className="mt-7 pt-5 border-t border-slate-800">
+  <div className="flex items-start gap-3 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
+    <span className="text-lg mt-0.5">⚠️</span>
+
+    <div className="space-y-1">
+      <p className="text-sm font-semibold text-amber-400">
+        Backend Startup Notice
+      </p>
+
+      <p className="text-sm leading-relaxed text-slate-300">
+        Please wait for the backend to become live before generating.
+        Our backend is hosted on Render, which may take a little time
+        to spin up after inactivity. If the service doesn't respond,
+        please refresh the page and try again.
+      </p>
+    </div>
+  </div>
+</div>
 
         </div>
       </div>

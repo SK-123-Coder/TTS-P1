@@ -219,6 +219,18 @@ export default function TextToSpeech() {
     return `${mins}:${String(secs).padStart(2, "0")}`;
   };
 
+  const handleTextChange = (e) => {
+    const value = e.target.value;
+
+    if (value.length > 500) {
+      alert("Maximum 500 characters allowed!");
+      setText("");
+      return;
+    }
+
+    setText(value);
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4">
 
@@ -297,9 +309,9 @@ export default function TextToSpeech() {
             <div className="relative group">
               <textarea
                 value={text}
-                onChange={(e) => setText(e.target.value.slice(0, 1000))}
-                maxLength={1000}
+                onChange={handleTextChange}
                 rows={6}
+                maxLength={1000}
                 placeholder="Type or paste your text here..."
                 className="w-full bg-slate-950 border border-slate-700 rounded-2xl p-5 text-white placeholder-slate-600 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 resize-none transition-all duration-300"
               />

@@ -30,7 +30,6 @@ export default function TextToSpeech() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const [downloadingFormat, setDownloadingFormat] = useState("");
-  const [hoveredSetting, setHoveredSetting] = useState("");
 
   // ===============================================================================================================
 
@@ -72,7 +71,6 @@ export default function TextToSpeech() {
   const audioRef = useRef(null);
 
   // Connect your backend API here
-
   const generateAudio = async () => {
     if (!text.trim()) return;
 
@@ -136,6 +134,7 @@ export default function TextToSpeech() {
     }
   };
 
+  // Handle play/pause
   const togglePlay = () => {
     if (!audioRef.current) return;
 
@@ -146,6 +145,7 @@ export default function TextToSpeech() {
     }
   };
 
+  // Handle reverse/forward
   const handleSeek = (e) => {
     if (!audioRef.current) return;
 
@@ -155,6 +155,7 @@ export default function TextToSpeech() {
     setProgress(value);
   };
 
+  // Handle volume adjustment
   const handleVolume = (e) => {
     const value = Number(e.target.value);
     setVolume(value);
@@ -164,6 +165,7 @@ export default function TextToSpeech() {
     }
   };
 
+  // Handle download event
   const downloadAudio = async (format) => {
     if (!text.trim()) return;
 
@@ -207,6 +209,7 @@ export default function TextToSpeech() {
     }
   };
 
+  // Audio time line
   const formatTime = (seconds) => {
     if (!Number.isFinite(seconds)) return "0:00";
 

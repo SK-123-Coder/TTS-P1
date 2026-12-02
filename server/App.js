@@ -19,6 +19,7 @@ app.get("/", (req, res) => {
   });
 });
 
+// For audio generation
 app.use("/api", ttsRoutes);
 
 app.listen(PORT, ()=> {
